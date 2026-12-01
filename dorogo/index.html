@@ -741,10 +741,12 @@ html.pf-lock,html.pf-lock body{overflow:hidden}
   var bC=el("a","ylp-b ylp-card",'<span>Оплатить картой</span><span class="ylp-chips"><b class="ylp-mir">МИР</b><span class="ylp-mc"><i style="left:0;background:#eb001b"></i><i style="left:10px;background:#f79e1b;opacity:.9"></i></span><b class="ylp-visa">VISA</b></span>'); bC.href="#";
   var nC=el("div","ylp-note","Карта российского банка");
   var vp=el("div","ylp-vpn",'<span>⚠️</span><span><b>Включён VPN? Выключи его перед оплатой.</b> С VPN страница банка часто не открывается или грузится очень долго.</span>');
+  var auto=0;function tr0(e){try{window.ylTrack&&window.ylTrack(e)}catch(x){}}
+  inp.addEventListener("focus",function(){if(!auto)tr0("phone_focus")}); /* касания без номера (01.12): считаем, вид экрана не меняем */
   function norm(v){var d=(v||"").replace(/\D/g,"");if(d.length===11&&(d[0]==="7"||d[0]==="8"))d=d.slice(1);return /^9\d{9}$/.test(d)?d:""}
   inp.addEventListener("input",function(){box.classList.remove("err");err.style.display="none"});
   function go(m){return function(e){e.preventDefault();var d=norm(inp.value);
-    if(!d){box.classList.add("err");err.style.display="block";try{inp.focus();box.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}return}
+    if(!d){tr0("pay_try_nophone");box.classList.add("err");err.style.display="block";try{auto=1;inp.focus();auto=0;box.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}return}
     try{localStorage.setItem("yl_ph",inp.value)}catch(x){}
     var h=cur().href||"";if(h.indexOf(BASE)!==0)return;h+="&ph=7"+d+"&m="+m;if(window.ylPcArm)window.ylPcArm(h);location.href=h}}
   bS.addEventListener("click",go("sbp")); bC.addEventListener("click",go("card"));
@@ -753,7 +755,7 @@ html.pf-lock,html.pf-lock body{overflow:hidden}
   [box,err,vp,bS,nS,bC,nC].reduce(function(prev,x){prev.insertAdjacentElement("afterend",x);return x},lab);
   var a=el("a","btn btn--ghost","🌍 Картой другой страны <span class=\"arr\">→</span>"); a.id="o-int"; a.href="#"; a.style.marginTop="14px";
   var ah=el("div","ylp-note","Казахстан, Узбекистан, Киргизия и др. — оплата в долларах");
-  a.addEventListener("click",function(e){e.preventDefault();var h=cur().href||"";if(h.indexOf(BASE)!==0)return;location.href=h.replace("/pay_site.php","/pay_lava.php").replace(/&u=[^&]*/,"")});
+  a.addEventListener("click",function(e){e.preventDefault();tr0("pay_try_lava");var h=cur().href||"";if(h.indexOf(BASE)!==0)return;location.href=h.replace("/pay_site.php","/pay_lava.php").replace(/&u=[^&]*/,"")});
   nC.insertAdjacentElement("afterend",a); a.insertAdjacentElement("afterend",ah);
 })();
 

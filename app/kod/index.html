@@ -416,7 +416,8 @@ function paint(){if(!P)return;var set=TAR===3&&P.set,p=set?(on?P.set.low:P.set.f
 function phNorm(v){var d=(v||"").replace(/\D/g,"");if(d.length===11&&(d[0]==="7"||d[0]==="8"))d=d.slice(1);return /^9\d{9}$/.test(d)?d:""}
 try{var _sv=localStorage.getItem("yl_ph");if(_sv)$("p-ph").value=_sv}catch(e){}
 $("p-ph").addEventListener("input",function(){$("p-phb").classList.remove("err");$("p-pherr").style.display="none"});
-var PAYX="";function payM(m){return function(){if(!P)return;var d=phNorm($("p-ph").value);if(!d){$("p-phb").classList.add("err");$("p-pherr").style.display="block";hap("medium");try{$("p-ph").focus()}catch(e){}return}try{localStorage.setItem("yl_ph",$("p-ph").value)}catch(e){}PAYX="&ph=7"+d+"&m="+m;$("p-pay").onclick()}}
+var PH_AUTO=0,PH_SEEN=0;$("p-ph").addEventListener("focus",function(){if(!PH_AUTO&&!PH_SEEN){PH_SEEN=1;ev("phone_focus")}});
+var PAYX="";function payM(m){return function(){if(!P)return;var d=phNorm($("p-ph").value);if(!d){ev("pay_try_nophone");$("p-phb").classList.add("err");$("p-pherr").style.display="block";hap("medium");try{PH_AUTO=1;$("p-ph").focus();PH_AUTO=0}catch(e){}return}try{localStorage.setItem("yl_ph",$("p-ph").value)}catch(e){}PAYX="&ph=7"+d+"&m="+m;$("p-pay").onclick()}}
 $("p-sbp").onclick=payM("sbp");$("p-card").onclick=payM("card");
 $("p-pay").onclick=function(){if(!P)return;hap("medium");ev(TAR===3?"pay_click_set":"pay_click");var U=(TAR===3&&P.set?P.set.pay:P.pay)+PAYX;PC_ARM=Date.now();PC_SHOWN=false;try{tg.openLink(U)}catch(e){location.href=U}/* оплата во внешнем браузере: в окне внутри Telegram форма Prodamus не работала (урок 14.11) */
   clearInterval(poll);var until=Date.now()+30*6e4;poll=setInterval(function(){if(Date.now()>until){clearInterval(poll);return}api("state").then(function(d){if(d&&d.paid){clearInterval(poll);$("pf").hidden=true;$("pf-f").src="about:blank";show("s-ok");hap("ok")}})},4000)};
