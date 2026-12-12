@@ -946,32 +946,16 @@ html.pf-lock,html.pf-lock body{overflow:hidden}
   document.head.appendChild(st);
   var SBP='<svg width="26" height="32" viewBox="0 0 98 120" aria-hidden="true"><path fill="#5B57A2" d="M0 26.12l14.532 25.975v15.844L.017 93.863 0 26.12z"/><path fill="#D90751" d="M55.797 42.643l13.617-8.346 27.868-.026-41.485 25.414V42.643z"/><path fill="#FAB718" d="M55.72 25.967l.077 34.39-14.566-8.95V0l14.49 25.967z"/><path fill="#ED6F26" d="M97.282 34.271l-27.869.026-13.693-8.33L41.231 0l56.05 34.271z"/><path fill="#63B22F" d="M55.797 94.007V77.322l-14.566-8.78.008 51.458 14.558-25.993z"/><path fill="#1487C9" d="M69.38 85.737L14.531 52.095 0 26.12l97.223 59.583-27.844.034z"/><path fill="#017F36" d="M41.24 120l14.556-25.993 13.583-8.27 27.843-.034L41.24 120z"/><path fill="#984995" d="M.017 93.863l41.333-25.32-13.896-8.526-12.922 7.922L.017 93.863z"/></svg>';
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-  var lab=el("div","ylp-lab","Твой телефон — на него придёт чек");
-  var box=el("div","ylp-ph",'<span>🇷🇺 +7</span><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="900 123-45-67" maxlength="18">');
-  var inp=box.querySelector("input"), err=el("div","ylp-err","Впиши номер телефона — 10 цифр после +7 (например 900 123-45-67)");
-  try{var sv=localStorage.getItem("yl_ph");if(sv)inp.value=sv}catch(e){}
-  var bS=el("a","ylp-b ylp-sbp",SBP+"<span>Оплатить через СБП</span>"); bS.href="#";
-  var nS=el("div","ylp-note","Сбер, Т-Банк, ВТБ или любой банк России — откроется приложение банка");
-  var bC=el("a","ylp-b ylp-card",'<span>Оплатить картой</span><span class="ylp-chips"><b class="ylp-mir">МИР</b><span class="ylp-mc"><i style="left:0;background:#eb001b"></i><i style="left:10px;background:#f79e1b;opacity:.9"></i></span><b class="ylp-visa">VISA</b></span>'); bC.href="#";
-  var nC=el("div","ylp-note","Карта российского банка");
-  var vp=el("div","ylp-vpn",'<span>⚠️</span><span><b>Включён VPN? Выключи его перед оплатой.</b> С VPN страница банка часто не открывается или грузится очень долго.</span>');
+  /* 06.12 (plan-2026-12-06-1, автор): одна кнопка под ценой, телефон — уже на pay_site.php (поле телефона здесь съедало кнопку) */
   var auto=0;function tr0(e){try{window.ylTrack&&window.ylTrack(e)}catch(x){}}
-  inp.addEventListener("focus",function(){if(!auto)tr0("phone_focus")}); /* касания без номера (01.12): считаем, вид экрана не меняем */
-  function norm(v){var d=(v||"").replace(/\D/g,"");if(d.length===11&&(d[0]==="7"||d[0]==="8"))d=d.slice(1);return /^9\d{9}$/.test(d)?d:""}
-  inp.addEventListener("input",function(){box.classList.remove("err");err.style.display="none"});
-  function go(m){return function(e){e.preventDefault();var d=norm(inp.value);
-    if(!d){tr0("pay_try_nophone");box.classList.add("err");err.style.display="block";try{auto=1;inp.focus();auto=0;box.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}return}
-    try{localStorage.setItem("yl_ph",inp.value)}catch(x){}
-    var h=cur().href||"";if(h.indexOf(BASE)!==0)return;h+="&ph=7"+d+"&m="+m;if(window.ylPcArm)window.ylPcArm(h);location.href=h}}
-  bS.addEventListener("click",go("sbp")); bC.addEventListener("click",go("card"));
-  pay.style.display="none"; if(pay3) pay3.style.display="none";
-  var anchor=pay; anchor.parentNode.insertBefore(lab,anchor);
-  [box,err,vp,bS,nS,bC,nC].reduce(function(prev,x){prev.insertAdjacentElement("afterend",x);return x},lab);
+  [pay,pay3].forEach(function(b){if(b)b.addEventListener("click",function(){var h=b.href||"";if(h.indexOf(BASE)===0&&window.ylPcArm)window.ylPcArm(h)})});
   var a=el("a","btn btn--ghost","🌍 Картой другой страны <span class=\"arr\">→</span>"); a.id="o-int"; a.href="#"; a.style.marginTop="14px";
   var ah=el("div","ylp-note","Казахстан, Узбекистан, Киргизия и др. — оплата в долларах");
   a.addEventListener("click",function(e){e.preventDefault();tr0("pay_try_lava");var h=cur().href||"";if(h.indexOf(BASE)!==0)return;location.href=h.replace("/pay_site.php","/pay_lava.php").replace(/&u=[^&]*/,"")});
-  nC.insertAdjacentElement("afterend",a); a.insertAdjacentElement("afterend",ah);
-  if(window.ylSticky)window.ylSticky(bS); /* нижняя кнопка следит за «Оплатить через СБП» (раньше — за скрытой o-pay) */
+  (pay3||pay).insertAdjacentElement("afterend",a); a.insertAdjacentElement("afterend",ah);
+  if(window.ylSticky)window.ylSticky(pay);
+  /* 05.12 (plan-2026-12-05-1): видят ли кнопку — «блок оплаты на экране» и «докрутили до кнопки целиком», по разу */
+  if("IntersectionObserver" in window){var seen={};[[0.01,"pay_block_seen"],[1,"pay_btn_full"]].forEach(function(x){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=x[0]*0.99&&!seen[x[1]]&&e.target.offsetParent!==null){seen[x[1]]=1;tr0(x[1]);io.disconnect()}})},{threshold:x[0]});io.observe(pay);if(pay3)io.observe(pay3)})}
 })();
 
 /* «Кассир» (15.11): вернулась со страницы оплаты без оплаты — сразу «Что помешало?» */
