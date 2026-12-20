@@ -468,7 +468,7 @@ footer a{color:var(--mut)}
   <section class="scr" id="s-price">
     <div class="p2 p2hero"><img src="/kod/yulia.jpg" alt="Юлия Лаври" loading="lazy"><div class="p2cap"><small>ПРАКТИКУМ ЮЛИИ ЛАВРИ · 14 ДНЕЙ</small><h1>Денежный код</h1><p>14 дней, чтобы деньги начали оставаться у тебя</p></div></div>
     <div class="orn" aria-hidden="true"><svg class="o-l"><use href="#ls"/></svg><i></i><svg><use href="#ls"/></svg></div>
-    <div class="offer-h"><span class="tag">✦ СПЕЦЦЕНА ДЛЯ ТЕБЯ</span><h2 style="margin-top:12px" id="p-head">Твоя цена — <em>только сейчас</em></h2></div>
+    <div class="offer-h"><span class="tag" id="sp-tag">✦ СПЕЦЦЕНА ДЛЯ ТЕБЯ</span><h2 style="margin-top:12px" id="p-head">Твоя цена — <em>только сейчас</em></h2></div>
     <div class="seg" id="seg" hidden><button type="button" class="on" data-t="1">1 практикум</button><button type="button" data-t="3">3 практикума<small>выгоднее</small></button></div>
     <div class="pricebox card" id="offer">
       <div class="plabel" id="p-label">ДЕНЕЖНЫЙ КОД · 14 ДНЕЙ</div>
@@ -846,6 +846,7 @@ function sitePrice(id,q,start){
       var d50=$("o-d50");if(strike&&strike>p){d50.textContent="−"+Math.round((1-p/strike)*100)+"%";d50.classList.add("on")}else d50.classList.remove("on");$("st-price").textContent=rub(p);
       if(set){$("s-txt").textContent="Твой практикум + ещё два, которые продолжают тему. По отдельности — "+rub(S.strike)+", вместе — "+rub(p)+".";$("o-pay3").innerHTML="Взять 3 практикума за "+rub(p)+' <span class="arr">→</span>'}
       else $("o-pay").innerHTML=BTN+' <span class="arr">→</span>';
+      $("sp-tag").style.display=on?"":"none";$("p-head").innerHTML=on?P_HEAD:"Твоя цена"; /* plan-2026-12-19-1: после таймера без «спеццены» */
       $("o-tnote").textContent=on?TIMER_LINE(rub(set?S.low:d.low),rub(set?S.full:d.full)):"Спеццена закончилась. Сейчас — "+rub(p)+".";
       $("st-pay").href=set?$("o-pay3").href:$("o-pay").href;
     };

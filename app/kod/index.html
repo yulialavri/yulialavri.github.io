@@ -213,7 +213,7 @@ h1{font-size:clamp(36px,10vw,46px)}h2{font-size:clamp(28px,8vw,34px)}em{font-sty
   </section>
 
   <section class="scr price-s" id="s-price">
-    <span class="tag">✦ СПЕЦЦЕНА ДЛЯ ТЕБЯ</span>
+    <span class="tag" id="sp-tag">✦ СПЕЦЦЕНА ДЛЯ ТЕБЯ</span>
     <h2 style="text-align:center" id="p-head">Твой код открыт. <em>Дальше — ты.</em></h2>
     <div class="seg" id="seg" hidden><button class="on" data-t="1">1 практикум</button><button data-t="3">3 практикума<small>выгоднее</small></button></div>
     <div class="pbox card">
@@ -410,6 +410,7 @@ function renderPrice(){if(SUMTXT)$("p-head").innerHTML=P_HEAD(SUMTXT);show("s-pr
 function paint(){if(!P)return;var set=TAR===3&&P.set,p=set?(on?P.set.low:P.set.full):(on?P.low:P.full),strike=set?P.set.strike:(on?P.full:0);
   $("p-price").textContent=rub(p);$("p-old").textContent=strike?rub(strike):"";$("p-list").hidden=!set;$("p-label").textContent=set?"3 ПРАКТИКУМА · 42 ДНЯ":"ДЕНЕЖНЫЙ КОД · 14 ДНЕЙ";
   $("p-pay").innerHTML=(set?"Взять 3 практикума за "+rub(p):P_BTN)+" <span>→</span>";
+  $("sp-tag").style.display=on?"":"none"; /* plan-2026-12-19-1 */
   $("p-note").textContent=on?"Закроешь — будет "+rub(set?P.set.full:P.full)+". А всё останется как было.":"Спеццена закончилась. Сейчас — "+rub(p)+"."}
 [].forEach.call(document.querySelectorAll("#seg button"),function(b){b.onclick=function(){hap();TAR=+b.dataset.t;[].forEach.call($("seg").children,function(x){x.classList.toggle("on",x===b)});paint()}});
 /* телефон и способ с нашего экрана (автор 17.11): Prodamus без своей формы */
